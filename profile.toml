@@ -30,5 +30,5 @@ stack = [
 
 links = [
   { id = "site", label = "tech.juuru.fr", url = "https://tech.juuru.fr" },
-  { id = "linkedin", label = "LinkedIn", url = "https://www.linkedin.com/in/jules-erbin" },
+  { id = "linkedin", label = "LinkedIn", url = "https://www.linkedin.com/in/jules-the-promptologist/" },
 ]
