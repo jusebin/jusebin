@@ -1,0 +1,34 @@
+# Tout le texte du profil. Modifie ici, pousse, l'Action redessine les images.
+# {contributions} et {years} sont remplis automatiquement.
+
+login = "jusebin"
+display = "JUSEBIN"          # lettres disponibles : B E I J L N S U (src/build.py, GLYPHS)
+name = "Jules"
+role = "Frontend Developer"
+since = 2013
+art = "portrait"             # "portrait" ou "torii"
+
+fetch = [
+  ["Name", "Jules"],
+  ["Role", "Senior frontend developer"],
+  ["Uptime", "{years} years of building websites"],
+  ["Builds", "SaaS, websites, 3D on the web"],
+  ["Host", "South-West France"],
+  ["Commits", "{contributions} in the last year"],
+]
+
+stack = [
+  { name = "React", icon = "react", color = "#3FB8DC" },
+  { name = "Next.js", icon = "nextdotjs", color = "fg" },
+  { name = "TypeScript", icon = "typescript", color = "#3B82D0" },
+  { name = "Three.js", icon = "threedotjs", color = "fg" },
+  { name = "Tailwind", icon = "tailwindcss", color = "#18AFC4" },
+  { name = "Supabase", icon = "supabase", color = "#35B57C" },
+  { name = "Postgres", icon = "postgresql", color = "#5B8FD6" },
+  { name = "Blender", icon = "blender", color = "#EA7A1A" },
+]
+
+links = [
+  { id = "site", label = "tech.juuru.fr", url = "https://tech.juuru.fr" },
+  { id = "linkedin", label = "LinkedIn", url = "https://www.linkedin.com/in/jules-erbin" },
+]
