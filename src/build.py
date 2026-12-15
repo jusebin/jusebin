@@ -51,7 +51,7 @@ GLYPHS = {  # 5 x 7
 def font_css(chars):
     css = ""
     for weight in (400, 700):
-        font = TTFont(SRC / f"fonts/jetbrains-mono-{weight}.woff2")
+        font = TTFont(SRC / f"fonts/jetbrains-mono-{weight}.woff2", recalcTimestamp=False)
         sub = subset.Subsetter(subset.Options(layout_features=[]))
         sub.populate(text="".join(sorted(chars)))
         sub.subset(font)
@@ -253,6 +253,11 @@ def picture(name, alt, size='width="100%"'):
             f'  <img src="assets/{name}-light.svg" {size} alt="{escape(alt)}">\n</picture>')
 
 
+def one_line(html):
+    """Sans retour à la ligne : sinon GitHub casse <picture> dans un lien et ignore le thème sombre."""
+    return re.sub(r"\n *", "", html)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     live = live_numbers()
@@ -262,12 +267,12 @@ def main():
         for link in P["links"]:
             button(theme, c, link)
     links = "&nbsp;&nbsp;".join(
-        f'<a href="{l["url"]}">{re.sub(r"\n *", "", picture("link-" + l["id"], l["label"], 'height="44"'))}</a>' for l in P["links"])
+        f'<a href="{l["url"]}">{one_line(picture("link-" + l["id"], l["label"], 'height="44"'))}</a>' for l in P["links"])
     facts = "; ".join(f"{k}: {v.format(**live)}" for k, v in P["fetch"])
     parts = [
         "<!-- Généré par src/build.py depuis profile.toml : modifier ces fichiers, pas celui-ci. -->",
-        f'<a href="{P["links"][0]["url"]}">{picture("header", P["name"] + ". " + facts)}</a>',
-        picture("stack", "Stack: " + ", ".join(i["name"] for i in P["stack"])),
+        f'<p align="center"><a href="{P["links"][0]["url"]}">{one_line(picture("header", P["name"] + ". " + facts))}</a></p>',
+        f'<p align="center">{one_line(picture("stack", "Stack: " + ", ".join(i["name"] for i in P["stack"])))}</p>',
         f'<p align="center">{links}</p>',
     ]
     (ROOT / "README.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
