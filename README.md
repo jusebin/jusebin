@@ -2,7 +2,7 @@
 
 <a href="https://tech.juuru.fr"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Jules. Name: Jules; Role: Senior frontend developer; Uptime: 13 years of building websites; Builds: SaaS, websites, 3D on the web; Host: South-West France; Commits: 1,045 in the last year">
+  <img src="assets/header-light.svg" width="100%" alt="Jules. Name: Jules; Role: Senior frontend developer; Uptime: 13 years of building websites; Builds: SaaS, websites, 3D on the web; Host: South-West France; Commits: 1,042 in the last year">
 </picture></a>
 
 <picture>
